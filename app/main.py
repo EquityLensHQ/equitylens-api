@@ -1,5 +1,6 @@
 from fastapi import FastAPI #builds the API
 from fastapi.middleware.cors import CORSMiddleware
+from app.services.market_data import get_stock_data
 
 app = FastAPI(title="EquityLens API")
 
@@ -17,3 +18,7 @@ app.add_middleware(
 @app.get("/")
 def root():
     return {"message": "EquityLens API running"}
+
+@app.get("/stock/{ticker}")
+def stock_data(ticker: str):
+    return get_stock_data(ticker)
