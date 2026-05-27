@@ -7,8 +7,10 @@ app = FastAPI(title="EquityLens API")
 # tells FastAPI which frontends are allowed to use this app
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173/",
-                   ], # only allow EquityLens frontend call the API
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ], # only allow EquityLens frontend call the API
     allow_credentials=True, 
     allow_methods=["*"], # allows all HTTP methods (GET, POST, PUT, DELETE, ect.)
     allow_headers=["*"], # allows any custom headers the frontend sends. 
