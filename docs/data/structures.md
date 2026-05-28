@@ -1,0 +1,14 @@
+(market_data.py)
+the structure of OHLCV data from yfinance after cleaning is : 
+![OHLCV DataFrame](image.png)
+so I want my local market data wherehouse table to have similar structure
+
+
+Database Table Creation Flow (SQLAlchemy + NeonDB)
+![DB Creation](image-1.png)
+
+When we are inserting stock price data into the database this is the flow: 
+![price data flow](image-2.png)
+
+Flow of Upsert data in stock_prices table 
+![upsert flow](image-3.png)
