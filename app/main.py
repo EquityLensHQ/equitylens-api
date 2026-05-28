@@ -1,6 +1,10 @@
-from fastapi import FastAPI #builds the API
+from fastapi import FastAPI, Depends #builds the API
 from fastapi.middleware.cors import CORSMiddleware
 from app.services.market_data import get_stock_data
+from sqlalchemy.orm import Session
+from datetime import date
+
+from app.db.database import get_db
 
 app = FastAPI(title="EquityLens API")
 
@@ -23,5 +27,15 @@ def root():
     return {"message": "EquityLens API running"}
 
 @app.get("/stock/{ticker}")
-def stock_data(ticker: str):
-    return get_stock_data(ticker)
+def stock_data(
+    ticker: str,
+    start_date: date,
+    end_date: date,
+    db: Session = Depends(get_db)
+):
+    return get_stock_data(
+        db,
+        ticker,
+        start_date,
+        end_date
+    )
