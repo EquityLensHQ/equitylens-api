@@ -33,7 +33,7 @@ def fetch_and_store_stock(db, ticker: str, period: str = "5y"):
 
     upsert_stock_prices(db, records)
 
-
+# helper to convert dataframe to list of dicts for bulk DB insertion
 def dataframe_to_records(df: pd.DataFrame, ticker: str) -> list[dict]: 
     df = df.reset_index()
 
