@@ -10,7 +10,6 @@ import json
 
 redis_client = Redis(
     host=os.getenv("REDIS_HOST"),
-    port=6379,
     decode_responses=True
 )
 
