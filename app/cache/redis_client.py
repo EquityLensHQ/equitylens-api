@@ -8,8 +8,8 @@ import os
 
 import json
 
-redis_client = Redis(
-    host=os.getenv("REDIS_HOST"),
+redis_client = Redis.from_url(
+    os.getenv("REDIS_URL"),
     decode_responses=True
 )
 
