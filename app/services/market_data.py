@@ -1,13 +1,17 @@
+import json
+
 import yfinance as yf
 import pandas as pd
 
+from app.cache.redis_client import redis_client
 from app.indicators.rsi import calculate_rsi #get calculate rsi method from indicators
 from app.repositories.stock_repository import upsert_stock_prices, get_stock_by_range, get_date_bounds
 
 from datetime import timedelta
 
-
+# gets stock data directly from yfinance API
 def fetch_stock_df(ticker: str, start_date, end_date):
+    #download data from yfinance api
     df = yf.download(
         ticker,
         start=start_date,
@@ -24,7 +28,7 @@ def fetch_stock_df(ticker: str, start_date, end_date):
 
 
 def fetch_and_store_stock(db, ticker: str, period: str = "5y"):
-    df = fetch_stock_df(ticker, period)
+    df = fetch_stock_df(ticker, period) # fetch from yfinance
 
     if df.empty:
         return
@@ -98,7 +102,21 @@ def determine_missing_ranges(
 
     return missing_ranges
 
+# the flow is: request -> Redis? -> Postgres -> YFinance
 def get_stock_data(db, ticker, start_date, end_date):
+
+    # try redis cache first
+    cache_key = f"{ticker.upper()}:{start_date}:{end_date}"
+    cached_data = redis_client.get(cache_key)
+
+    if cached_data: 
+        print("Redis cache hit") 
+        response = json.loads(cached_data)
+        response["source"] = "redis"
+        return response 
+    
+    print("Redis cache miss")
+
 
     # 1. Find existing DB coverage
     min_db_date, max_db_date = get_date_bounds(db, ticker)
@@ -143,12 +161,12 @@ def get_stock_data(db, ticker, start_date, end_date):
     )
 
     # 5. Return fully assembled data
-    return {
+    response = {
         "source": "db",
         "ticker": ticker.upper(),
         "data": [
             {
-                "date": r.date,
+                "date": str(r.date),
                 "open": r.open,
                 "high": r.high,
                 "low": r.low,
@@ -158,3 +176,11 @@ def get_stock_data(db, ticker, start_date, end_date):
             for r in db_rows
         ]
     }
+
+    redis_client.setex(
+        cache_key,
+        3600, # 1 hour
+        json.dumps(response)
+    )
+    print(f"Saved to Redis: {cache_key}")
+    return response
