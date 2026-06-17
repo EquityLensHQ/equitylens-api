@@ -9,8 +9,12 @@ from app.db.database import get_db
 from app.models.user import User 
 
 from app.schemas.auth import RegisterRequest 
+from app.schemas.auth import LoginRequest
 
 from app.core.security import hash_password
+
+from app.core.security import create_access_token 
+from app.core.security import verify_password
 
 router = APIRouter(
     prefix="/auth",
@@ -48,7 +52,33 @@ def register(
 
     return {"message": "User registered successfully", "user_id": new_user.id}
 
+
+
 @router.post("/login")
-def login(): 
-    return {"message": "login endpoint"}
+def login(request: LoginRequest, db: Session = Depends(get_db)): 
+
+    # find user 
+    user = db.query(User).filter(User.email == request.email).first()
+
+    if not user: 
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials"
+        )
+    
+    # verify password 
+    if not verify_password(request.password, user.password_hash): 
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials",
+        )
+    
+    # create JWT token 
+    token = create_access_token(data={"sub": user.email})
+
+    # return token
+    return {
+        "access_token": token,
+        "token_type": "bearer"
+    }
 
