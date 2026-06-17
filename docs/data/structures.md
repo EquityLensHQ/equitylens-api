@@ -17,3 +17,9 @@ Flow of Upsert data in stock_prices table
 what auth endpoint should do: 
 
 ![alt text](image-4.png)
+
+----
+
+flow for login: 
+
+![login-flow](image-5.png)
