@@ -12,3 +12,8 @@ When we are inserting stock price data into the database this is the flow:
 
 Flow of Upsert data in stock_prices table 
 ![upsert flow](image-3.png)
+
+----
+what auth endpoint should do: 
+
+![alt text](image-4.png)
