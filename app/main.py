@@ -1,8 +1,8 @@
-from fastapi import FastAPI, Depends #builds the API
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.services.market_data import get_stock_data
-from sqlalchemy.orm import Session
-from datetime import date
+
+from app.api.stock import router as stock_router
+from app.api.auth import router as auth_router
 
 from app.db.database import get_db
 
@@ -21,21 +21,10 @@ app.add_middleware(
     allow_headers=["*"], # allows any custom headers the frontend sends. 
 )
 
+app.include_router(stock_router)
+app.include_router(auth_router)
+
 
 @app.get("/")
 def root():
     return {"message": "EquityLens API running"}
-
-@app.get("/stock/{ticker}")
-def stock_data(
-    ticker: str,
-    start_date: date,
-    end_date: date,
-    db: Session = Depends(get_db)
-):
-    return get_stock_data(
-        db,
-        ticker,
-        start_date,
-        end_date
-    )
