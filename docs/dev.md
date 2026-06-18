@@ -13,3 +13,13 @@ docker build -t equitylens-api .
 - A Pydantic schema represents the shape of data going into or out of the API.
 
 ![alt text](image-1.png)
+
+---
+
+A dependency in FastAPI is a reusable piece of logic that your API routes require before execuring their main task. (Part of FastAPIs Dependency Injection system)
+
+---
+
+why my api design is professional: 
+
+![alt text](image-2.png)
