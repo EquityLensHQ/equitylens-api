@@ -10,6 +10,7 @@ from app.db.database import engine
 #import the models that need to be created in the database. This is a necessary side effect of importing these modules. If you don't import them, the class definitions won't run and the tables won't be created.
 from app.models.stock_price import StockPrice # needed so that the class definition runs (it is a necessary side effect)
 from app.models.user import User 
+from app.models.watchlist import Watchlist
 
 print("Checking / creating database tables...")
 
