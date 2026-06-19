@@ -23,3 +23,15 @@ what auth endpoint should do:
 flow for login: 
 
 ![login-flow](image-5.png)
+
+-----
+
+API Design for watchlist: 
+
+![alt text](image-6.png)
+
+---
+
+When Calling Watchlist from frontend, you must pass the token: 
+
+![alt text](image-7.png)
