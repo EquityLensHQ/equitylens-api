@@ -1,6 +1,6 @@
 """
 what is happening right now
 
-/insights
+/insights/AAPL
 
 """
