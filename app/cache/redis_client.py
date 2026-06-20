@@ -1,5 +1,19 @@
 """
+Cache expensive computations: 
+    - metrics
+    - score
+    - thesis
 
+Example keys: 
+    metrics:AAPL
+    score:AAPL
+    thesis:AAPL
+    stock:AAPL
+
+TTL: 
+    - stock data -> short (5-15 min)
+    - metrics -> long (1-24 hours)
+    - score -> long (1-24 hours)
 
 """
 

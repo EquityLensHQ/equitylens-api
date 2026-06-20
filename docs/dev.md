@@ -23,3 +23,10 @@ A dependency in FastAPI is a reusable piece of logic that your API routes requir
 why my api design is professional: 
 
 ![alt text](image-2.png)
+
+---
+
+When to create schemas: 
+
+    - Create schemas for things crossing service/API boundaries
+    - Create schemas for final outputs
