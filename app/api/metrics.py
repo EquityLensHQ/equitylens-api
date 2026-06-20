@@ -1,0 +1,3 @@
+"""
+GET /stock/{ticker}
+"""

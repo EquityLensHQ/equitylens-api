@@ -1,0 +1,3 @@
+"""
+GET /thesis/{ticker}
+"""
