@@ -1,3 +1,5 @@
 """
-GET /stock/{ticker}
+calculated financial metrics
+
+GET /metrics/{ticker}
 """

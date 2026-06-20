@@ -1,4 +1,6 @@
 """
+for company information
+
 GET /company/{ticker}
 
 returns:
