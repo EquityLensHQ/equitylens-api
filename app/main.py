@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.stock import router as stock_router
 from app.api.auth import router as auth_router
 from app.api.watchlist import router as watchlist_router
+from app.api.insights import router as insights_router
 
 from app.db.database import get_db
 
@@ -25,6 +26,7 @@ app.add_middleware(
 app.include_router(stock_router)
 app.include_router(auth_router)
 app.include_router(watchlist_router)
+app.include_router(insights_router)
 
 
 @app.get("/")
