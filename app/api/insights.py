@@ -32,7 +32,6 @@ def get_insights(
         ticker,
         start_date,
         end_date
-        # add other required parameters here
     )
 
     insights = generate_insights(
