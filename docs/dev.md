@@ -30,3 +30,11 @@ When to create schemas:
 
     - Create schemas for things crossing service/API boundaries
     - Create schemas for final outputs
+
+
+--- 
+
+Import design decision for Market Overview ETFs: 
+
+![N API calls](image-3.png)
+![solution for api calls](image-4.png)
