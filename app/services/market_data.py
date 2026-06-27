@@ -7,7 +7,7 @@ from app.cache.redis_client import redis_client
 from app.indicators.rsi import calculate_rsi #get calculate rsi method from indicators
 from app.repositories.stock_repository import upsert_stock_prices, get_stock_by_range, get_date_bounds
 
-from datetime import timedelta
+from datetime import date, timedelta
 
 # gets stock data directly from yfinance API
 def fetch_stock_df(ticker: str, start_date, end_date):
@@ -184,3 +184,9 @@ def get_stock_data(db, ticker, start_date, end_date):
     )
     print(f"Saved to Redis: {cache_key}")
     return response
+
+
+def get_stock_data_12m(db, ticker): 
+    end_date = date.today()
+    start_date = end_date - timedelta(days=365)
+    return get_stock_data(db, ticker, start_date, end_date)
