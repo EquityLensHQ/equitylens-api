@@ -8,6 +8,7 @@ Take ETF metadata -> compute 12-month returns -> return structured market view
 import pandas as pd
 from datetime import datetime, timedelta
 
+from app.cache.redis_client import get_cache, set_cache
 from app.services.market_data import get_stock_data_12m, get_market_overview_data
 from app.data.etf_metadata import ETF_METADATA
 
@@ -39,6 +40,13 @@ def calculate_12m_return(df: pd.DataFrame):
 
 
 def build_overview(db):
+
+    cache_key = "market_overview"
+
+    cached = get_cache(cache_key)
+    if cached:
+        print("Redis hit: market overview")
+        return cached
 
     grouped = {}
 
@@ -114,6 +122,10 @@ def build_overview(db):
 
     except Exception as e:
         print(f"Overview error: {e}")
+
+
+    set_cache(cache_key, grouped)
+    print("Redis saved: market overview")
 
 
     return grouped
