@@ -3,7 +3,7 @@ import json
 import yfinance as yf
 import pandas as pd
 
-from app.cache.redis_client import redis_client
+from app.cache.redis_client import get_cache, set_cache
 from app.indicators.rsi import calculate_rsi #get calculate rsi method from indicators
 from app.repositories.stock_repository import upsert_stock_prices, get_stock_by_range, get_date_bounds
 
@@ -107,13 +107,12 @@ def get_stock_data(db, ticker, start_date, end_date):
 
     # try redis cache first
     cache_key = f"{ticker.upper()}:{start_date}:{end_date}"
-    cached_data = redis_client.get(cache_key)
+    cached_data = get_cache(cache_key)
 
     if cached_data: 
         print("Redis cache hit") 
-        response = json.loads(cached_data)
-        response["source"] = "redis"
-        return response 
+        cached_data["source"] = "redis"
+        return cached_data 
     
     print("Redis cache miss")
 
@@ -177,11 +176,7 @@ def get_stock_data(db, ticker, start_date, end_date):
         ]
     }
 
-    redis_client.setex(
-        cache_key,
-        3600, # 1 hour
-        json.dumps(response)
-    )
+    set_cache(cache_key, response)
     print(f"Saved to Redis: {cache_key}")
     return response
 

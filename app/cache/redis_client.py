@@ -34,7 +34,7 @@ def get_cache(key: str):
     return json.loads(value) if value else None
 
 def set_cache(key: str, data): 
-    redis_client.setext(
+    redis_client.setex(
         key,
         CACHE_TTL,
         json.dumps(data, default=str)
