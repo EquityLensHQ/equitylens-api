@@ -8,7 +8,7 @@ Take ETF metadata -> compute 12-month returns -> return structured market view
 import pandas as pd
 from datetime import datetime, timedelta
 
-from app.services.market_data import get_stock_data_12m
+from app.services.market_data import get_stock_data_12m, get_market_overview_data
 from app.data.etf_metadata import ETF_METADATA
 
 
@@ -39,22 +39,62 @@ def calculate_12m_return(df: pd.DataFrame):
 
 
 def build_overview(db):
-    """
-    Main function that builds full market overview
-    """
 
     grouped = {}
 
-    for etf in ETF_METADATA:
+    tickers = [
+        etf["ticker"]
+        for etf in ETF_METADATA
+    ]
 
-        ticker = etf["ticker"]
+    print(f"Fetching batch data for {len(tickers)} tickers:")
+    print(tickers)
 
-        try:
-            response = get_stock_data_12m(db, ticker)
 
-            df = pd.DataFrame(response["data"])
+    try:
+
+        rows = get_market_overview_data(
+            db,
+            tickers
+        )
+
+        print(f"Database returned {len(rows)} rows")
+
+
+        stocks_by_ticker = {}
+
+        for row in rows:
+
+            if row.ticker not in stocks_by_ticker:
+                stocks_by_ticker[row.ticker] = []
+
+            stocks_by_ticker[row.ticker].append({
+                "date": row.date,
+                "close": row.close
+            })
+
+
+        print(
+            f"Grouped data for {len(stocks_by_ticker)} tickers"
+        )
+
+
+        for etf in ETF_METADATA:
+
+            ticker = etf["ticker"]
+
+            print(f"Processing {ticker}")
+
+
+            stock_data = stocks_by_ticker.get(
+                ticker,
+                []
+            )
+
+            df = pd.DataFrame(stock_data)
 
             return_12m = calculate_12m_return(df)
+
 
             enriched = {
                 "ticker": ticker,
@@ -62,14 +102,18 @@ def build_overview(db):
                 "return_12m": return_12m
             }
 
+
             category = etf["category"]
 
             if category not in grouped:
                 grouped[category] = []
 
+
             grouped[category].append(enriched)
 
-        except Exception as e:
-            print(f"Error processing {ticker}: {e}")
+
+    except Exception as e:
+        print(f"Overview error: {e}")
+
 
     return grouped
