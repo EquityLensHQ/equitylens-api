@@ -1,7 +1,7 @@
 import pandas as pd
 
 
-def calculate_rsi(data: pd.Series, window: int = 14):
+def calculate_rsi(data: pd.Series, window: int = 2):
     delta = data.diff()
 
     gain = delta.clip(lower=0)
