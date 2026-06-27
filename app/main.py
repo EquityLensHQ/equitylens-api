@@ -7,6 +7,7 @@ from app.api.watchlist import router as watchlist_router
 from app.api.insights import router as insights_router
 from app.api.score import router as score_router
 from app.api.overview import router as overview_router
+from app.api.macro_stats import router as macro_stats_router
 
 from app.db.database import get_db
 
@@ -31,6 +32,7 @@ app.include_router(watchlist_router)
 app.include_router(insights_router)
 app.include_router(score_router)
 app.include_router(overview_router)
+app.include_router(macro_stats_router)
 
 
 @app.get("/")
