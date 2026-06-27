@@ -82,4 +82,43 @@ def get_date_bounds(db, ticker: str):
     return result
 
 
+def get_stocks_by_range(
+    db: Session,
+    tickers: list[str],
+    start_date,
+    end_date
+):
 
+    return (
+        db.query(StockPrice)
+        .filter(
+            StockPrice.ticker.in_(tickers),
+            StockPrice.date >= start_date,
+            StockPrice.date <= end_date
+        )
+        .order_by(
+            StockPrice.ticker,
+            StockPrice.date
+        )
+        .all()
+    )
+
+# we keeping this???
+def get_date_bounds_multiple(
+        db,
+        tickers: list[str]
+): 
+    return (
+        db.query(
+            StockPrice.ticker,
+            func.min(StockPrice.date),
+            func.max(StockPrice.date)
+        )
+        .filter(
+            StockPrice.ticker.in_(tickers)
+        )
+        .group_by(
+            StockPrice.ticker
+        )
+        .all()
+    )

@@ -5,7 +5,7 @@ import pandas as pd
 
 from app.cache.redis_client import get_cache, set_cache
 from app.indicators.rsi import calculate_rsi #get calculate rsi method from indicators
-from app.repositories.stock_repository import upsert_stock_prices, get_stock_by_range, get_date_bounds
+from app.repositories.stock_repository import upsert_stock_prices, get_stock_by_range, get_date_bounds, get_stocks_by_range
 
 from datetime import date, timedelta
 
@@ -185,3 +185,22 @@ def get_stock_data_12m(db, ticker):
     end_date = date.today()
     start_date = end_date - timedelta(days=365)
     return get_stock_data(db, ticker, start_date, end_date)
+
+
+
+
+def get_market_overview_data(db, tickers):
+
+    start_date = date.today() - timedelta(days=365)
+    end_date = date.today()
+
+
+    rows = get_stocks_by_range(
+        db,
+        tickers,
+        start_date,
+        end_date
+    )
+
+
+    return rows
