@@ -7,7 +7,7 @@ from datetime import date, timedelta
 
 from app.data.etf_metadata import ETF_METADATA
 from app.repositories.stock_repository import get_stocks_by_range
-from app.indicators.rsi import calculate_rsi
+from app.indicators.rsi import calculate_rsi_wilder
 from app.services.overview_service import calculate_12m_return
 
 
@@ -61,19 +61,28 @@ def build_market_snapshot(db):
 
         df = df.sort_values("date")
 
+        
+
+
 
         if df.empty:
             continue
-
-
+        
+        
         return_12m = calculate_12m_return(df)
 
         if pd.isna(return_12m):
             return_12m = None
 
-        rsi_series = calculate_rsi(df["close"])
+        df["close"] = df["close"].round(2)
+        recent_close = df["close"].tail(16)
+        print("Recent close")
+        print(recent_close)
+        rsi_series = calculate_rsi_wilder(recent_close)
 
         rsi = rsi_series.iloc[-1]
+        #print("iloc")
+        #print(rsi)
 
         if pd.isna(rsi):
             rsi = None
