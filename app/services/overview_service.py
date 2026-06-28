@@ -3,6 +3,7 @@ Take ETF metadata -> compute 12-month returns -> return structured market view
 
 12M Return = (last close - close 12 months ago) / close 12 months ago * 100
 
+Presentation of data for Market Overview 
 """
 
 import pandas as pd
